@@ -37,4 +37,4 @@ assert.equal(result.length,42221696);
 const incompleto=raw.slice();
 incompleto.fill(0,0,1778*w);
 assert.equal(analyse(incompleto).likely,false);
-console.log('OK. Teste sintético e validação estática concluídos. A câmara não foi testada.');
+console.log('OK. Synthetic and static checks passed. Camera operation remains untested.');

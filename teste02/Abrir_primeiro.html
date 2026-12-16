@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-PT"><head>
+<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none';form-action 'none';base-uri 'none'">
-<title>SX720 HS · Teste de fotografia RAW</title>
+<title>SX720 HS · RAW capture test</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172c33;font:16px/1.53 system-ui,sans-serif}
 main{width:min(920px,94%);margin:auto;padding:28px 0 42px}header{background:#102e36;color:#fff;padding:26px 30px;border-radius:16px}
@@ -11,38 +11,38 @@ aside{background:#fff2d6;color:#62360a;border-left:4px solid #db9035;padding:12p
 #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}article{min-width:0;background:#eef4f3;border-radius:10px;padding:14px;margin:12px 0}article p{font-size:14px}canvas{width:100%;display:block;background:#0d222a;border-radius:6px;margin:12px 0}input{max-width:100%;margin:12px 0}button,input::file-selector-button{background:#086a62;color:#fff;border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font:600 15px system-ui}button:disabled{background:#657879;cursor:default}input[type=checkbox]{margin:0 7px 0 0}label{font-size:15px;display:block;margin:10px 0}strong{font-weight:680}#status{font-weight:600;color:#14514c}footer{font-size:14px;padding:15px 3px;color:#49646a}select{font-size:15px}
 </style></head>
 <body><main>
-<header><small>POWERSHOT SX720 HS &nbsp; / &nbsp; GM1.10A &nbsp; / &nbsp; TESTE 02</small>
-<h1>Verificar o enquadramento completo</h1>
-<p>O primeiro teste recuperou a parte inferior da fotografia. Esta versão começa a leitura mais cedo e guarda uma tentativa por ficheiro. A gravação é manual.</p></header>
-<aside><strong>Teste experimental para a SX720 HS 1.10A.</strong> Esta versão ainda não foi testada na máquina. O script lê uma área de imagem e grava no cartão. Não instala firmware. Pode bloquear a câmara ou guardar dados incompletos. Usa o cartão suplente que já funcionou, com cópia de segurança, pelo menos 250 MB livres e bateria carregada.</aside>
-<section><h2><span>01</span>Troca apenas o script no cartão</h2>
-<ol><li>Extrai o novo ZIP no computador. Guarda uma cópia dos ficheiros anteriores. Com o cartão desbloqueado, substitui o <code>autotest.m</code> antigo pelo da nova pasta <b>Cartao</b>, ao lado da pasta DCIM.</li>
-<li>Mantém o <code>script.req</code> que já tens. A cópia incluída é igual. Não uses o EOScard de novo, não formates e não copies o FI2. Confirma que não há um ficheiro <code>extend.m</code> no cartão.</li>
-<li>O script ignora S720A.RAW e S720B.RAW. Mantém esses ficheiros em privado. Ejeta o cartão em segurança e insere-o na máquina desligada.</li></ol></section>
-<section><h2><span>02</span>Fotografa uma cena fácil de reconhecer</h2>
-<ol><li>Liga a câmara normalmente. Usa o modo <b>P</b>, formato <b>4:3</b>, tamanho <b>L</b>, disparo único, sem zoom digital e sem flash. Com boa luz, fotografa uma folha com <b>TOPO</b> escrito em cima e <b>BASE</b> em baixo. Deixa uma margem nos quatro lados e evita dados pessoais.</li>
-<li>Depois de gravar o JPEG, espera que volte a imagem em direto. Sem entrar na reprodução, mantém <kbd>FUNC./SET</kbd> premido, prime uma vez o lado direito da roda <kbd>⚡</kbd> e solta ambos. Não rodes a roda.</li>
-<li>Aguarda sem tocar nos botões. Mesmo que não vejas mensagem, espera pelo menos um minuto e até a luz de acesso parar. Não retires o cartão ou a bateria durante a escrita. Se ficar bloqueada, não repitas o teste.</li>
-<li>Desliga normalmente. Para esta primeira verificação basta uma fotografia. O script escolhe o primeiro nome disponível de <b>R72001.RAW a R72005.RAW</b>. Cada ativação pode criar um ficheiro, mesmo sem nova fotografia. Se os cinco já existirem, o script para. Guarda-os no PC antes de os retirar do cartão.</li></ol></section>
-<section><h2><span>03</span>Confere a imagem e guarda um DNG</h2>
-<p>Copia <code>R72001.RAW</code> e <code>R720.LOG</code> da raiz do cartão para o computador. Abre o JPEG correspondente, que está na pasta DCIM, para comparar. Pode haver diferenças de cor, enquadramento e iluminação.</p>
-<p>Escolhe o novo RAW aqui. A leitura é local, sem envio de dados. Este conversor aceita os ficheiros do teste 02. Os antigos S720A e S720B têm um alinhamento diferente.</p>
-<label for="files"><b>Escolher um ou dois ficheiros R720</b></label><input id="files" type="file" accept=".RAW,.raw" multiple>
-<div id="status" role="status">À espera de um ficheiro.</div><div id="grid"></div>
-<p><strong>Confirma que vês o topo e a base da mesma cena.</strong> Se a imagem estiver inteira, assinala a caixa e guarda o DNG. Se vires faixas, ruído, uma imagem antiga ou uma cena incompleta, guarda o registo e a mensagem de diagnóstico. Os RAW podem conter dados residuais. Não os publiques. Se não houver ficheiros, anota a reação da câmara.</p>
+<header><small>POWERSHOT SX720 HS &nbsp; / &nbsp; GM1.10A &nbsp; / &nbsp; TEST 02</small>
+<h1>Check the full frame</h1>
+<p>Test 01 recovered the lower part of the photo. This version starts reading earlier and saves one attempt per file. Trigger it manually.</p></header>
+<aside><strong>Experimental · SX720 HS 1.10A only.</strong> This version still needs a camera test. The script reads one image region and writes to the card without installing firmware. It may freeze the camera or save incomplete data. Fully charge the battery and back up the previously tested spare card. Leave at least 250 MB free.</aside>
+<section><h2><span>01</span>Replace only the card script</h2>
+<ol><li>Extract the archive on your computer and back up earlier files. Unlock the card and replace <code>autotest.m</code> beside DCIM with the copy from the new Cartao folder.</li>
+<li>Keep <code>script.req</code>. The supplied copy is identical. Do not rerun EOScard, format the card or copy FI2 files. Check that extend.m is absent.</li>
+<li>The script ignores S720A.RAW and S720B.RAW. Keep them private. Safely eject the card and insert it with the camera off.</li></ol></section>
+<section><h2><span>02</span>Photograph a distinctive scene</h2>
+<ol><li>Power on normally. Select P, 4:3, L and single shot. Disable digital zoom and flash. In good light, photograph a sheet marked <b>TOP</b> and <b>BOTTOM</b> at opposite ends. Leave margins on all sides and avoid personal details.</li>
+<li>Wait for the JPEG to save and live view to return. Stay out of playback. Hold <kbd>FUNC./SET</kbd>, press the right side of the rear dial <kbd>⚡</kbd> once and release both. Keep the dial still.</li>
+<li>Leave the controls untouched. Even without a message, wait at least one minute and until the access light stops flashing. Never remove the card or battery during a write. If the camera freezes, do not repeat the test.</li>
+<li>Power off normally. One shot is enough for the first check. The script picks the first available name from R72001.RAW through R72005.RAW. Each activation can create a file even without a new shot. It stops when all five names are taken. Back up files before removing them from the card.</li></ol></section>
+<section><h2><span>03</span>Check the image and save a DNG</h2>
+<p>Copy the new RAW file (initially R72001.RAW) and R720.LOG from the card root to your computer. Open the matching JPEG from DCIM. Color, framing and lighting may differ.</p>
+<p>Choose the new RAW below. Processing stays on this computer. Use Test 02 files here. The earlier S720A and S720B files use different alignment.</p>
+<label for="files"><b>Choose one or two R720 files</b></label><input id="files" type="file" accept=".RAW,.raw" multiple>
+<div id="status" role="status">Waiting for a file.</div><div id="grid"></div>
+<p><strong>Check the top and bottom of the same scene.</strong> If complete, tick the box and save the DNG. If you see bands, noise, an old frame or an incomplete scene, keep the log and diagnostic message. RAW files may contain residual data. Keep them private. If no files appear, record the camera response.</p>
 </section>
-<details><summary>Dados técnicos e limitações</summary>
-<p>No teste 01, o primeiro ficheiro começou 14 245 952 bytes depois do início provável da fotografia. A partir do byte 6496 foi possível recuperar 2172 linhas completas. O teste 02 usa a posição prevista na tabela de imagem do firmware. O facto de existir uma imagem nesse local pode depender do modo e da ordem dos disparos.</p>
-<p>O conversor interpreta 5344 × 3950 amostras de 12 bits. Compara a continuidade dos píxeis em três zonas da fotografia. O resultado é indicativo e pode ser inconclusivo em cenas escuras ou uniformes. A pré-visualização usa amostragem reduzida e cores aproximadas.</p>
-<p>O DNG inclui as amostras originais em campos de 16 bits, com recorte sugerido de 5184 × 3888. O nível de preto 128 é uma estimativa do primeiro teste. A matriz D65 segue a SX730 HS e o equilíbrio de brancos é estimado. Não há EXIF de exposição nem correção de lente. A calibração é provisória.</p>
-<p>Para voltar a fotografar normalmente, desliga a máquina e usa o teu cartão habitual.</p>
-<p>Referências técnicas · <a href="https://chdk.setepontos.com/d/13573-sx730-hs-porting-thread/13" target="_blank" rel="noopener noreferrer">Canon Basic em modo de fotografia</a> · <a href="https://github.com/Anda2012/CHDK-V1.7/blob/main/platform/sx730hs/platform_camera.h" target="_blank" rel="noopener noreferrer">Parâmetros da SX730 HS</a> · <a href="https://chdk.fandom.com/wiki/SX720" target="_blank" rel="noopener noreferrer">Estado do CHDK</a></p></details>
-<footer>Teste independente · Funciona localmente no Edge ou Chrome. Os links de referência só abrem se clicares neles.</footer>
+<details><summary>Technical details and limitations</summary>
+<p>The first Test 01 file began 14,245,952 bytes after the likely frame start. Recovery yielded 2,172 complete rows from byte offset 6496. Test 02 uses the predicted position in the firmware image table. Image availability may depend on shooting mode and shot sequence.</p>
+<p>The converter reads 5344 × 3950 12-bit samples and checks pixel continuity in three regions. Dark or uniform scenes may give inconclusive scores. The preview uses reduced resolution and approximate colors.</p>
+<p>The DNG stores original samples in 16-bit fields with a suggested 5184 × 3888 crop. The estimated black level of 128 comes from Test 01. The D65 matrix follows the SX730 HS. White balance is estimated. Exposure EXIF and lens correction are absent. Calibration is provisional.</p>
+<p>For normal shooting, turn off the camera and switch back to your usual card.</p>
+<p>Technical references · <a href="https://chdk.setepontos.com/d/13573-sx730-hs-porting-thread/13" target="_blank" rel="noopener noreferrer">Canon Basic in shooting mode</a> · <a href="https://github.com/Anda2012/CHDK-V1.7/blob/main/platform/sx730hs/platform_camera.h" target="_blank" rel="noopener noreferrer">SX730 HS parameters</a> · <a href="https://chdk.fandom.com/wiki/SX720" target="_blank" rel="noopener noreferrer">CHDK status</a></p></details>
+<footer>Independent test · Runs locally in Edge or Chrome. Reference links open only when clicked.</footer>
 </main><script>
 'use strict';
 const W=5344,H=3950,SIZE=W*H*3/2,BLACK=128;
 function unpack(bytes){
- if(bytes.length!==SIZE)throw Error('Tamanho incorreto. Esperava 31 663 200 bytes.');
+ if(bytes.length!==SIZE)throw Error('Incorrect size. Expected 31,663,200 bytes.');
  const pix=new Uint16Array(W*H);
  for(let src=0,dst=0;src<SIZE;src+=3){
   const pair=bytes[(src+1)^1];
@@ -105,7 +105,7 @@ function packDng(pix,neutral){
   if(bytes.length<=4)data.set(bytes,p+8);
   else{offset=(offset+3)&~3;put32(p+8,offset);data.set(bytes,offset);offset+=bytes.length}
  });
- if(offset>dataStart)throw Error('Erro de cabeçalho.');
+ if(offset>dataStart)throw Error('Header error.');
  for(let k=0;k<pix.length;k++)put16(dataStart+2*k,pix[k]);
  return data;
 }
@@ -115,17 +115,17 @@ function el(tag,txt,parent){
 async function show(file,box){
  el('h3',file.name,box);
  if(!/^R7200[1-5]\.RAW$/i.test(file.name)||file.size!==SIZE){
-  el('p','Escolhe R72001.RAW a R72005.RAW com 31 663 200 bytes. Tamanho lido — '+file.size+' bytes.',box);return;
+  el('p','Choose R72001.RAW through R72005.RAW (31,663,200 bytes). Actual size — '+file.size+' bytes.',box);return;
  }
  const pix=unpack(new Uint8Array(await file.arrayBuffer())),res=analyse(pix);
  const cv=el('canvas','',box);cv.width=res.ww;cv.height=res.hh;
  cv.getContext('2d').putImageData(new ImageData(res.rgba,res.ww,res.hh),0,0);
- el('b',res.likely?'Possível fotografia · compara com o JPEG':'Imagem inconclusiva · não exportar',box);
- el('p','Diferença relativa no topo, centro e base — '+res.scores.map(v=>v.toFixed(3)).join(' / '),box);
+ el('b',res.likely?'Possible photo · compare with the JPEG':'Inconclusive image · do not export',box);
+ el('p','Relative difference at the top, middle and bottom — '+res.scores.map(v=>v.toFixed(3)).join(' / '),box);
  if(!res.likely)return;
- const label=el('label','Reconheço a fotografia completa, sem faixas nem zonas trocadas.',box);
+ const label=el('label','I recognize the complete photo with no bands or misplaced sections.',box);
  const check=document.createElement('input');check.type='checkbox';label.prepend(check);
- const go=el('button','Guardar DNG experimental',box);go.disabled=true;
+ const go=el('button','Save experimental DNG',box);go.disabled=true;
  check.onchange=()=>{go.disabled=!check.checked};
  go.onclick=()=>{
   if(!check.checked)return;
@@ -138,12 +138,12 @@ const picker=document.querySelector('#files'),grid=document.querySelector('#grid
 picker.onchange=async()=>{
  grid.replaceChildren();
  const list=Array.from(picker.files);
- if(!list.length||list.length>2){statusEl.textContent='Seleciona um ou dois ficheiros.';return}
- picker.disabled=true;statusEl.textContent='A verificar no computador…';
+ if(!list.length||list.length>2){statusEl.textContent='Select one or two files.';return}
+ picker.disabled=true;statusEl.textContent='Checking locally…';
  for(const file of list){
   const box=el('article','',grid);
-  try{await show(file,box)}catch(err){el('p','Falha de leitura. Copia o ficheiro para o PC e tenta de novo.',box)}
+  try{await show(file,box)}catch(err){el('p','Read failed. Copy the file to your computer and try again.',box)}
  }
- picker.disabled=false;statusEl.textContent='Análise concluída. Confirma o resultado visualmente.';
+ picker.disabled=false;statusEl.textContent='Analysis complete. Check the image visually.';
 };
 </script></body></html>

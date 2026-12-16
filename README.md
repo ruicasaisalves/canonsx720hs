@@ -1,37 +1,37 @@
 # Canon PowerShot SX720 HS · RAW + JPEG
 
-Experiências com Canon Basic e um cartão SD na **SX720 HS com firmware GM1.10A**. O objetivo é guardar o RAW correspondente a cada JPEG. Por enquanto, é preciso ativar o script manualmente após o disparo. A captura automática continua em aberto.
+This project uses Canon Basic and an SD card to save the RAW frame that matches each JPEG on the **SX720 HS running firmware GM1.10A**. Trigger the script manually after each shot. Automatic capture is still a goal.
 
-| Versão | Resultado |
+| Version | Status |
 | --- | --- |
-| [Teste 01](teste01/) | Captura parcial na câmara. Recuperaram-se as 2 172 linhas inferiores de 3 950 (55%). |
-| [Teste 02](teste02/) | Novo início de leitura e um ficheiro por ativação. O conversor passou os testes sintéticos em Node.js 24. Falta confirmar a imagem na câmara. |
+| [Test 01](teste01/) | The camera test recovered the bottom 2,172 of 3,950 rows (55%). |
+| [Test 02](teste02/) | Revised read position and one file per activation. The converter passed synthetic tests on Node.js 24. Full-frame capture still needs verification on the camera. |
 
-## Repetir o teste 02
+## Run Test 02
 
-Descarrega e extrai o repositório no computador. Abre [Abrir_primeiro.html](teste02/Abrir_primeiro.html) localmente no Edge ou Chrome para ler o guia e usar o conversor offline.
+Download and extract the repository on your computer. Open [Abrir_primeiro.html](teste02/Abrir_primeiro.html) locally in Edge or Chrome for the instructions and offline converter.
 
-**Experimental.** O script pode bloquear a câmara. Usa uma bateria carregada e um cartão suplente com cópia de segurança, pelo menos 250 MB livres e SCRIPT já ativo. Não instales firmware nem uses estes scripts noutros modelos ou versões.
+**Experimental.** The script may freeze the camera. Fully charge the battery and back up a spare card with SCRIPT already enabled and at least 250 MB free. Do not install firmware or use these scripts on other models or firmware versions.
 
-1. Na raiz do cartão já preparado, mantém o ficheiro [script.req](teste02/Cartao/script.req) e substitui apenas [autotest.m](teste02/Cartao/autotest.m). Retira eventuais ficheiros FI2 e extend.m.
-2. Fotografa uma cena bem iluminada com detalhes distintos no topo e na base. Usa P, 4:3, L, disparo único, sem flash nem zoom digital.
-3. Depois de o JPEG ficar gravado e a imagem em direto regressar, mantém FUNC./SET premido, prime uma vez o botão do flash à direita da roda traseira e solta ambos.
-4. Espera pelo menos um minuto e até terminar a atividade do cartão. Desliga normalmente antes de retirar o cartão. Em caso de bloqueio, não repitas o teste nem interrompas uma gravação.
-5. Cria a pasta local `entrada/` e copia para lá o novo `R72001.RAW` a `R72005.RAW`, o `R720.LOG` e o JPEG original do mesmo disparo em DCIM. O número do RAW conta ativações. Duas ativações podem guardar a mesma foto.
+1. Keep [script.req](teste02/Cartao/script.req) in the root of the prepared card. Replace only [autotest.m](teste02/Cartao/autotest.m). Remove any FI2 files and extend.m from the card.
+2. Choose P, 4:3, L and single-shot mode. Disable flash and digital zoom. Photograph a well-lit scene with distinctive details at the top and bottom.
+3. Wait for the camera to save the JPEG and return to live view. Hold FUNC./SET, press the flash button on the right of the rear dial once, then release both.
+4. Wait at least one minute and until card activity stops. Power off normally before removing the card. If the camera freezes, avoid repeating the test or interrupting a write.
+5. Create a local `entrada/` directory in the project root. Copy the new RAW file (`R72001.RAW` through `R72005.RAW`), `R720.LOG` and the matching original JPEG from DCIM into it. RAW numbers count activations. Two activations may save the same shot.
 
-## Verificar no computador
+## Check the capture
 
-Na raiz do projeto, com Node.js 22 ou 24 e sem dependências npm, executa
+Run these commands from the project root with Node.js 22 or 24. No npm dependencies are required.
 
 ```sh
 node ferramentas/testar.mjs
 node ferramentas/analisar.mjs
 ```
 
-O primeiro comando testa o conversor com dados sintéticos. O segundo verifica tamanho, duplicados e continuidade por terços. Sem capturas, o resultado esperado é «pendente».
+The first command tests the converter with synthetic data. The second checks file size, duplicates and pixel continuity across three regions. An empty input folder gives a pending result.
 
-Abre o RAW no conversor e compara-o com o JPEG. Confirma a cena, o enquadramento e a ausência de faixas, repetições ou zonas trocadas. Mesmo com **31 663 200 bytes** e pontuação favorável, a imagem pode pertencer a um disparo anterior. Só depois de confirmar a imagem completa deves exportar o DNG experimental e verificá-lo num leitor independente.
+Open the RAW file in the converter and compare it with the JPEG. Check the scene and framing for bands, repeated rows or misplaced sections. Even a **31,663,200-byte** file with a good score may show an earlier shot. Confirm the full image before exporting the experimental DNG, then check it in an independent reader.
 
-**Privacidade.** Os RAW podem conter outros dados da memória. Mantém fotografias, ROM, novos registos e resultados fora do GitHub.
+**Privacy.** RAW files may contain residual memory data. Keep photos, ROM dumps, new logs and results off GitHub.
 
-Consulta o [diário técnico](docs/progresso.md) para consultar os resultados e diagnosticar falhas.
+See the [test log](docs/progresso.md) for results and troubleshooting.
