@@ -1,31 +1,31 @@
-# Diário de testes · Canon SX720 HS
+# Test log · Canon SX720 HS
 
-[Voltar ao guia](../README.md)
+[Back to the guide](../README.md)
 
-## Teste 01 · recuperação parcial
+## Test 01 · Partial recovery
 
-A primeira ativação criou dois ficheiros. As duas seguintes pararam porque os nomes já existiam. Apenas o primeiro permitiu recuperar parte da cena após corrigir o alinhamento. O conversor original da versão 01 não faz essa correção.
+The first activation created two files. The next two attempts stopped because both filenames already existed. Only the first file yielded part of the scene after an alignment correction. The original Test 01 converter does not apply that correction.
 
-O registo da experiência indica que o LibRaw conseguiu ler o DNG parcial. O topo da fotografia continua em falta. A reprodução desse resultado depende de dados privados e ficou fora desta publicação.
+The original test report records that LibRaw opened the partial DNG. The top of the photo is still missing. Reproducing this result requires private data excluded from this repository.
 
-## Teste 02 · validação pendente
+## Test 02 · Camera verification pending
 
-O [script atual](../teste02/Cartao/autotest.m) muda o início da leitura e procura o primeiro de cinco nomes disponíveis. O [conversor](../teste02/Abrir_primeiro.html) analisa separadamente o topo, o centro e a base. A cor e o recorte ainda são provisórios.
+The [current script](../teste02/Cartao/autotest.m) changes the starting position and selects the first available filename out of five. The [converter](../teste02/Abrir_primeiro.html) checks the top, middle and bottom separately. Color calibration and cropping remain provisional.
 
-| Sinal | Verificação |
+| Symptom | What to check |
 | --- | --- |
-| Sem registo | Verificar a ativação do script e a preparação do cartão. |
-| Model mismatch ou Version mismatch | Parar e confirmar modelo e firmware. |
-| SD open error ou SD write error | Verificar espaço livre e acesso de escrita no cartão. |
-| 5 files - stop | Preservar os cinco ficheiros antes de libertar os nomes. |
-| Imagem inconclusiva | Comparar com uma cena bem iluminada e com textura. Evitar alterar os limiares para forçar a aprovação. |
-| RAW repetido | Confirmar se houve novo disparo entre ativações. |
+| No log | Check how you triggered the script and prepared the card. |
+| Model mismatch or Version mismatch | Stop and verify the camera model and firmware. |
+| SD open error or SD write error | Check free space and write access. |
+| 5 files - stop | Back up all five files before freeing the filenames. |
+| Inconclusive image | Try a well-lit scene with visible texture. Keep the detection thresholds unchanged. |
+| Duplicate RAW | Check whether you took another shot between activations. |
 
-## Antes de automatizar
+## Before automating capture
 
-- [x] Testar o conversor com imagem sintética e ruído em Node.js 24.
-- [ ] Verificar a correspondência RAW/JPEG em duas cenas distintas.
-- [ ] Repetir com disparos sucessivos e depois de reiniciar a câmara.
-- [ ] Abrir o DNG num leitor independente e comparar valores e enquadramento.
+- [x] Test the converter with a synthetic image and noise on Node.js 24.
+- [ ] Match RAW files to JPEGs for two distinct scenes.
+- [ ] Repeat with consecutive shots and after restarting the camera.
+- [ ] Open the DNG in an independent reader and compare sample values and framing.
 
-A análise local não encontrou capturas novas. Os testes no computador não validam a execução na câmara.
+The local analysis found no new captures. Computer tests alone cannot verify camera behavior.
