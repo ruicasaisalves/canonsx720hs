@@ -34,4 +34,4 @@ Abre o RAW no conversor e compara-o com o JPEG. Confirma a cena, o enquadramento
 
 **Privacidade.** Os RAW podem conter outros dados da memória. Mantém fotografias, ROM, novos registos e resultados fora do GitHub.
 
-Consulta o [diário técnico](docs/progresso.md) para rever o alinhamento, reproduzir o DNG parcial ou diagnosticar falhas.
+Consulta o [diário técnico](docs/progresso.md) para consultar os resultados e diagnosticar falhas.

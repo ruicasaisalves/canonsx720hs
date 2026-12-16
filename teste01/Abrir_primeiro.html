@@ -1,0 +1,145 @@
+<!doctype html><html lang="pt-PT"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none';form-action 'none';base-uri 'none'">
+<title>SX720 HS · Teste de fotografia RAW</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172c33;font:16px/1.53 system-ui,sans-serif}
+main{width:min(920px,94%);margin:auto;padding:28px 0 42px}header{background:#102e36;color:#fff;padding:26px 30px;border-radius:16px}
+small{letter-spacing:1.75px;font-size:12px;font-weight:700;color:#9be2ce}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.7px;margin:9px 0}p{margin:8px 0}
+h2{font-size:20px;margin:0 0 8px}h3{margin:10px 0 5px}span{color:#077267;font-size:16px;margin-right:10px}section,details{background:#fff;border:1px solid #dfe4e5;border-radius:14px;padding:20px 24px;margin-top:16px}
+aside{background:#fff2d6;color:#62360a;border-left:4px solid #db9035;padding:12px 18px;margin-top:16px}ol{padding-left:22px;margin:8px 0}li{padding:3px 0 3px 3px}code,kbd{font:600 .94em Consolas,monospace;background:#edf2f2;padding:1px 5px;border-radius:4px;color:#16424a}a{color:#006f66}summary{cursor:pointer;font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}article{min-width:0;background:#eef4f3;border-radius:10px;padding:14px;margin:12px 0}article p{font-size:14px}canvas{width:100%;display:block;background:#0d222a;border-radius:6px;margin:12px 0}input{max-width:100%;margin:12px 0}button,input::file-selector-button{background:#086a62;color:#fff;border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font:600 15px system-ui}button:disabled{background:#657879;cursor:default}input[type=checkbox]{margin:0 7px 0 0}label{font-size:15px;display:block;margin:10px 0}strong{font-weight:680}#status{font-weight:600;color:#14514c}footer{font-size:14px;padding:15px 3px;color:#49646a}select{font-size:15px}
+</style></head>
+<body><main>
+<header><small>POWERSHOT SX720 HS &nbsp; / &nbsp; GM1.10A &nbsp; / &nbsp; TESTE 01</small>
+<h1>Uma fotografia em RAW</h1>
+<p>O objetivo é descobrir se ainda há uma imagem do sensor disponível depois de a Canon guardar o JPEG. O teste é manual e experimental. Ainda não há captura automática em RAW.</p></header>
+<aside><strong>Antes de começar</strong> · O script ainda não foi testado fisicamente nesta câmara. Pode bloquear a máquina ou produzir ficheiros incompletos. Foi escrito para ler duas áreas de imagem e gravar no cartão. Não instala firmware. Usa apenas a SX720 HS 1.10A, com bateria carregada e o cartão suplente já preparado para SCRIPT. Guarda uma cópia dos ficheiros do cartão.</aside>
+<section><h2><span>01</span>Usa o mesmo cartão do teste anterior</h2>
+<ol><li>No computador, guarda <code>PRIMARY.BIN</code>, <code>CBDUMPER.LOG</code> e <code>extend.m</code> fora do cartão. Retira também do cartão quaisquer ficheiros FI2. Mantém o cartão desbloqueado e pelo menos 150 MB livres. Não voltes a formatar nem a usar o EOScard.</li>
+<li>Extrai este ZIP no PC. Na pasta <b>Cartao</b>, copia <code>autotest.m</code> para a raiz do cartão, ao lado de DCIM. Mantém o <code>script.req</code> anterior ou, se faltar, copia o incluído. Não deixes extensões .txt nem outro script. Se já existirem S720A.RAW ou S720B.RAW, guarda-os fora do cartão antes de avançar.</li>
+<li>Ejeta o cartão em segurança e coloca-o na máquina desligada.</li></ol></section>
+<section><h2><span>02</span>Tira uma fotografia de teste</h2>
+<ol><li>Liga a máquina normalmente com <b>ON/OFF</b>. Seleciona o modo <b>P</b>, 4:3, tamanho L, disparo único e flash desligado. Aponta para objetos de cores diferentes com boa luz e texto grande, sem pessoas nem dados pessoais.</li>
+<li>Tira <b>uma</b> fotografia. Espera que termine a gravação e voltes a ver a imagem em direto. Mantém a máquina ligada em modo de fotografia, sem entrar na reprodução.</li>
+<li>Mantém premido <kbd>FUNC./SET</kbd>, carrega uma vez na <b>seta direita</b> do seletor traseiro e solta ambos. Se só aparecer o menu, não alteres definições. A combinação é experimental nesta versão.</li>
+<li>Não voltes a disparar nem a carregar nos botões durante a escrita. Pode não aparecer mensagem. Aguarda pelo menos um minuto e até cessar a atividade do cartão. Desliga normalmente antes de retirar o cartão. Se bloquear, não repitas o teste nem retires a bateria durante a escrita.</li></ol></section>
+<section><h2><span>03</span>Compara as imagens com o JPEG</h2>
+<p>De volta ao PC, procura <code>S720A.RAW</code>, <code>S720B.RAW</code> e <code>S720.LOG</code> na raiz do cartão. Se não aparecerem, anota o que aconteceu. Os ficheiros RAW podem conter dados residuais. Mantém-nos privados.</p>
+<p>Seleciona abaixo os dois ficheiros RAW. A análise é feita neste computador. Abre o JPEG da pasta DCIM em separado para comparar. Pode haver diferenças de luminosidade, cor, enquadramento e distorção.</p>
+<label for="files"><b>Escolher um ou dois ficheiros do teste</b></label><input id="files" type="file" accept=".RAW,.raw" multiple>
+<div id="status" role="status">À espera dos ficheiros.</div><div id="grid"></div>
+<p><b>Só exporta se reconheceres a fotografia inteira.</b> Se vires ruído, faixas, partes trocadas, outra cena ou só preto, o resultado não está confirmado. Basta partilhar a mensagem de diagnóstico e o texto de S720.LOG. Não envies ficheiros RAW sem os verificar.</p>
+</section>
+<details><summary>Como interpretar o teste e o DNG</summary>
+<p>O programa compara a continuidade de píxeis da mesma cor. Uma pontuação baixa de diferença é um indício de imagem, sem provar que é a última fotografia. A pré-visualização usa amostragem reduzida, equilíbrio aproximado de canais e exposição automática. O DNG guarda as amostras originais a 12 bits em campos de 16 bits, sem aplicar o brilho da pré-visualização.</p>
+<p>A resolução provável é 5344 × 3950, com 8016 bytes por linha. A janela central usada no DNG é de 5184 × 3888. A área ativa, o nível de preto 127, o padrão RGGB e a matriz de cor D65 são provisórios. A matriz segue a referência da SX730 HS, sem calibração para a SX720 HS. Não há EXIF de exposição nem correção da objetiva. O resultado pode variar de editor para editor.</p>
+<p>O teste lê duas áreas usadas pela câmara. O JPEG pode já ter substituído parte da imagem ou toda a imagem. Se ambas falharem, será necessário investigar a captura durante o disparo. Para regressar ao uso normal, desliga a máquina e volta ao cartão habitual.</p>
+<p>Referências técnicas · <a href="https://chdk.setepontos.com/d/13573-sx730-hs-porting-thread/13" target="_blank" rel="noopener noreferrer">Canon Basic em modo de fotografia</a> · <a href="https://github.com/Anda2012/CHDK-V1.7/blob/main/platform/sx730hs/platform_camera.h" target="_blank" rel="noopener noreferrer">Parâmetros da SX730 HS</a> · <a href="https://chdk.fandom.com/wiki/SX720" target="_blank" rel="noopener noreferrer">Estado do CHDK</a></p></details>
+<footer>Teste independente · Funciona localmente no Edge ou Chrome. Os links de referência só abrem se clicares neles.</footer>
+</main><script>
+'use strict';
+const W=5344,H=3950,SIZE=W*H*3/2,BLACK=127;
+function unpack(bytes){
+ if(bytes.length!==SIZE)throw Error('Tamanho incorreto. Esperava 31 663 200 bytes.');
+ const pix=new Uint16Array(W*H);
+ for(let src=0,dst=0;src<SIZE;src+=3){
+  const pair=bytes[(src+1)^1];
+  pix[dst++]=bytes[src^1]*16+(pair>>4);
+  pix[dst++]=(pair&15)*256+bytes[(src+2)^1];
+ }
+ return pix;
+}
+function analyse(pix){
+ const ww=648,hh=486,values=new Float32Array(ww*hh*3),hist=new Uint32Array(4096);
+ let i=0,dist=0,spread=0,xor=0,light=0,n=0;
+ const levels=[0,0,0];
+ for(let y=36;y<3924;y+=8)for(let x=132;x<5316;x+=8){
+  const k=W*y+x;
+  const r=pix[k],g=(pix[k+1]+pix[k+W])*0.5,b=pix[k+W+1];
+  hist[g|0]++;dist+=Math.abs(r-pix[k+2])+Math.abs(b-pix[k+W*3+1]);
+  spread+=Math.abs(r-pix[k+128*(x>5100?-1:1)])+Math.abs(b-pix[k+W+1+W*128*(y>3700?-1:1)]);
+  if(g>BLACK+10 && g<3880 && r>BLACK+2 && b>BLACK+2 && Math.max(r,b)<4000){levels[0]+=r-BLACK;levels[1]+=g-BLACK;levels[2]+=b-BLACK;light++}
+  values[i++]=r-BLACK;values[i++]=g-BLACK;values[i++]=b-BLACK;n++;
+ }
+ function quantile(f){let acc=0;for(let j=0;j<4096;j++){acc+=hist[j];if(acc>=f*n)return j;}return 4095}
+ const lo=quantile(.01),hi=quantile(.99),ratio=dist/Math.max(spread,1);
+ const neutral=levels.map((a,j)=>j===1?1:(light>100?Math.max(.25,Math.min(2,a/levels[1])):.55));
+ const rgba=new Uint8ClampedArray(n*4),exp=Math.max(32,hi-BLACK);
+ for(let j=0;j<n;j++){
+  for(let col=0;col<3;col++)rgba[4*j+col]=255*Math.pow(Math.max(0,values[j*3+col])/(neutral[col]*exp),1/2.2);
+  rgba[4*j+3]=255;
+ }
+ const likely=ratio<.8 && hi-lo>30 && hi>BLACK+30 && light>500 && spread>0;
+ return {ww,hh,rgba,neutral,likely,ratio,lo,hi};
+}
+function packDng(pix,neutral){
+ const entries=[];
+ function tag(id,type,arr){
+  if(type===2)arr=[...new TextEncoder().encode(arr+'\0')];
+  const bytes=new Uint8Array(arr.length*({1:1,2:1,3:2,4:4,5:4,10:4}[type]));
+  const view=new DataView(bytes.buffer);
+  arr.forEach((v,i)=>{if(type<=2)bytes[i]=v;else if(type===3)view.setUint16(2*i,v,true);else view.setInt32(4*i,v,true)});
+  entries.push({id,type,count:arr.length/(type===5||type===10?2:1),bytes});
+ }
+ const dataStart=4096;
+ tag(254,4,[0]);tag(256,4,[W]);tag(257,4,[H]);tag(258,3,[16]);tag(259,3,[1]);tag(262,3,[32803]);
+ tag(271,2,'Canon');tag(272,2,'Canon PowerShot SX720 HS');tag(273,4,[dataStart]);tag(274,3,[1]);
+ tag(277,3,[1]);tag(278,4,[H]);tag(279,4,[W*H*2]);tag(284,3,[1]);tag(305,2,'SX720 HS test 01 - provisional calibration');
+ tag(33421,3,[2,2]);tag(33422,1,[0,1,1,2]);tag(50706,1,[1,4,0,0]);tag(50707,1,[1,1,0,0]);
+ tag(50708,2,'Canon PowerShot SX720 HS');tag(50710,1,[0,1,2]);tag(50711,3,[1]);
+ tag(50713,3,[1,1]);tag(50714,3,[BLACK]);tag(50717,4,[4095]);tag(50718,5,[1,1,1,1]);
+ tag(50719,4,[12,14]);tag(50720,4,[5184,3888]);
+ tag(50721,10,[13161,-5451,-1344,-1989,10654,1531,-47,1271,4955].flatMap(x=>[x,10000]));
+ tag(50728,5,neutral.flatMap(v=>[Math.round(v*100000),100000]));tag(50778,3,[21]);tag(50829,4,[22,120,3946,5328]);
+ const data=new Uint8Array(dataStart+pix.byteLength),d=new DataView(data.buffer);
+ const put16=(k,v)=>d.setUint16(k,v,true),put32=(k,v)=>d.setUint32(k,v,true);
+ data.set([73,73,42,0,8,0,0,0]);put16(8,entries.length);
+ let offset=10+12*entries.length+4;
+ entries.forEach(({id,type,count,bytes},i)=>{
+  let p=10+12*i;put16(p,id);put16(p+2,type);put32(p+4,count);
+  if(bytes.length<=4)data.set(bytes,p+8);
+  else{offset=(offset+3)&~3;put32(p+8,offset);data.set(bytes,offset);offset+=bytes.length}
+ });
+ if(offset>dataStart)throw Error('Erro de cabeçalho.');
+ for(let k=0;k<pix.length;k++)put16(dataStart+2*k,pix[k]);
+ return data;
+}
+function el(tag,txt,parent){
+ const e=document.createElement(tag);e.textContent=txt;parent.appendChild(e);return e;
+}
+async function show(file,box){
+ el('h3',file.name,box);
+ if(!/^S720[AB]\.RAW$/i.test(file.name)||file.size!==SIZE){
+  el('p','Escolhe S720A.RAW ou S720B.RAW com 31 663 200 bytes. Tamanho lido — '+file.size+' bytes.',box);return;
+ }
+ const pix=unpack(new Uint8Array(await file.arrayBuffer())),res=analyse(pix);
+ const cv=el('canvas','',box);cv.width=res.ww;cv.height=res.hh;
+ cv.getContext('2d').putImageData(new ImageData(res.rgba,res.ww,res.hh),0,0);
+ el('b',res.likely?'Possível fotografia · compara com o JPEG':'Imagem inconclusiva · não exportar',box);
+ el('p','Diferença relativa '+res.ratio.toFixed(3)+' · níveis '+res.lo+' a '+res.hi,box);
+ if(!res.likely)return;
+ const label=el('label','Reconheço a fotografia completa, sem faixas nem zonas trocadas.',box);
+ const check=document.createElement('input');check.type='checkbox';label.prepend(check);
+ const go=el('button','Guardar DNG experimental',box);go.disabled=true;
+ check.onchange=()=>{go.disabled=!check.checked};
+ go.onclick=()=>{
+  if(!check.checked)return;
+  const url=URL.createObjectURL(new Blob([packDng(pix,res.neutral)],{type:'image/x-adobe-dng'}));
+  const link=document.createElement('a');link.href=url;link.download=file.name.slice(0,-4)+'_teste.dng';
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ };
+}
+const picker=document.querySelector('#files'),grid=document.querySelector('#grid'),statusEl=document.querySelector('#status');
+picker.onchange=async()=>{
+ grid.replaceChildren();
+ const list=Array.from(picker.files);
+ if(!list.length||list.length>2){statusEl.textContent='Seleciona um ou dois ficheiros.';return}
+ picker.disabled=true;statusEl.textContent='A verificar no computador…';
+ for(const file of list){
+  const box=el('article','',grid);
+  try{await show(file,box)}catch(err){el('p','Falha de leitura. Copia o ficheiro para o PC e tenta de novo.',box)}
+ }
+ picker.disabled=false;statusEl.textContent='Análise concluída. Confirma o resultado visualmente.';
+};
+</script></body></html>

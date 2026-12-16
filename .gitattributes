@@ -1,0 +1,8 @@
+*.m -text
+*.req -text
+*.LOG -text
+*.zip binary
+*.html -text
+*.md text eol=lf
+*.cmd text eol=crlf
+*.mjs text eol=lf
